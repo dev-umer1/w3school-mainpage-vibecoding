@@ -14,8 +14,8 @@
   <body class="bg-[#ffffff] text-white" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
     <!-- header -->
-    <header class="bg-white text-black select-none sticky top-0 z-50">
-      <div class="max-w-[1400px] mx-auto px-4 h-14 flex items-center space-x-2 text-[16px]">
+    <header class="bg-white text-black select-none sticky top-0 z-50 shadow-sm">
+      <div class="max-w-[1400px] mx-auto px-4 h-14 flex items-center justify-between text-[16px]">
 
         <div class="flex items-center space-x-1 md:space-x-2">
 
@@ -50,10 +50,10 @@
               <i class="fa-solid fa-magnifying-glass text-black text-sm cursor-pointer"></i>
             </div>
             <button class="hidden md:flex text-xl w-9 h-9 items-center justify-center hover:bg-gray-100 rounded-full">
-              <i class="fa-solid fa-ellipsis-vertical text-black"></i>
+              <i class="fa-solid fa-ellipsis-vertical text-black text-base"></i>
             </button>
-            <button class="flex md:hidden w-7 h-7 mr-6 justify-center items-center rounded-full">
-              <i class="fa-solid fa-magnifying-glass text-black text-xl cursor-pointer"></i>
+            <button class="flex md:hidden w-7 h-7 justify-center items-center rounded-full">
+              <i class="fa-solid fa-magnifying-glass text-black text-lg cursor-pointer"></i>
             </button>
           </div>
           <div class="flex items-center gap-1 md:gap-3">
@@ -1274,24 +1274,36 @@
 
     <!-- JS -->
     <script>
-      const menuBtn = document.getElementById('menuToggleBtn');
-      const caret = document.getElementById('menuCaretIcon');
-      const drawer = document.getElementById('mobileMenuDrawer');
-      const closeBtn = document.getElementById('closeMenuBtn');
+      const menuToggleBtn = document.getElementById('menuToggleBtn');
+      const closeMenuBtn = document.getElementById('closeMenuBtn');
+      const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
+      const menuCaretIcon = document.getElementById('menuCaretIcon');
 
-      function toggleMenu() {
-
-        drawer.classList.toggle('hidden');
-
-        menuBtn.classList.toggle('bg-[#04AA6D]');
-        menuBtn.classList.toggle('py-4');
-        menuBtn.classList.toggle('text-white');
-        
-        caret.classList.toggle('rotate-180');
+      function openMenu() {
+        mobileMenuDrawer.classList.remove('hidden');
+        menuCaretIcon.classList.add('rotate-180');
+      }
+      function closeMenu() {
+        mobileMenuDrawer.classList.add('hidden');
+        menuCaretIcon.classList.remove('rotate-180');
       }
 
-      if (menuBtn) menuBtn.addEventListener('click', toggleMenu);
-      if (closeBtn) closeBtn.addEventListener('click', toggleMenu);
+      menuToggleBtn.addEventListener('click', () => {
+        if (mobileMenuDrawer.classList.contains('hidden')) {
+          openMenu();
+        } else {
+          closeMenu();
+        }
+      });
+
+      closeMenuBtn.addEventListener('click', closeMenu);
+
+      // close the drawer automatically if the viewport is resized back to desktop
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768) {
+          closeMenu();
+        }
+      });
     </script>
 
   </body>
